@@ -1,0 +1,22 @@
+# Secrets and environment
+.env
+.venv/
+venv/
+
+# Raw and processed data
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Power BI local cache/temp
+powerbi/**/.pbi/localSettings.json
+powerbi/**/cache.abf
