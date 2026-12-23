@@ -1,0 +1,243 @@
+{
+  "config": "{\"version\": \"5.55\", \"themeCollection\": {\"baseTheme\": {\"name\": \"CY24SU06\", \"version\": \"5.55\", \"type\": 2}}, \"activeSectionIndex\": 0, \"defaultDrillFilterOtherVisuals\": true}",
+  "layoutOptimization": 0,
+  "resourcePackages": [],
+  "sections": [
+    {
+      "id": 0,
+      "name": "ReportSection1",
+      "displayName": "Executive Overview",
+      "filters": "[]",
+      "ordinal": 0,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 10,
+          "z": 0,
+          "width": 1240,
+          "height": 45,
+          "config": "{\"name\": \"p1_title\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 10, \"z\": 0, \"width\": 1240, \"height\": 45, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Marketing Attribution & Budget Optimization \\u2014 Executive Overview (7-Day Main Window)\"}]}]}}]}}}",
+          "filters": "[]",
+          "tabOrder": 0
+        },
+        {
+          "x": 20,
+          "y": 70,
+          "z": 0,
+          "width": 295,
+          "height": 110,
+          "config": "{\"name\": \"p1_c1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 70, \"z\": 0, \"width\": 295, \"height\": 110, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"KeyMeasures.Total Spend (7d)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [], \"Select\": []}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Total Relative Spend (7d)'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 0
+        },
+        {
+          "x": 335,
+          "y": 70,
+          "z": 0,
+          "width": 295,
+          "height": 110,
+          "config": "{\"name\": \"p1_c2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 335, \"y\": 70, \"z\": 0, \"width\": 295, \"height\": 110, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"KeyMeasures.Linear Conversions (7d)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [], \"Select\": []}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Eligible Conversions (7d)'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 0
+        },
+        {
+          "x": 650,
+          "y": 70,
+          "z": 0,
+          "width": 295,
+          "height": 110,
+          "config": "{\"name\": \"p1_c3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 70, \"z\": 0, \"width\": 295, \"height\": 110, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"KeyMeasures.Blended ROAS (Linear 7d)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [], \"Select\": []}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Blended ROAS (Assumed)'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 0
+        },
+        {
+          "x": 965,
+          "y": 70,
+          "z": 0,
+          "width": 295,
+          "height": 110,
+          "config": "{\"name\": \"p1_c4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 965, \"y\": 70, \"z\": 0, \"width\": 295, \"height\": 110, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"KeyMeasures.Assumed Order Value\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [], \"Select\": []}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Assumed Order Value'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 0
+        },
+        {
+          "x": 20,
+          "y": 200,
+          "z": 0,
+          "width": 610,
+          "height": 460,
+          "config": "{\"name\": \"p1_bar1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 200, \"z\": 0, \"width\": 610, \"height\": 460, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"budget_decisions.decision_linear_7d\"}], \"Y\": [{\"queryRef\": \"KeyMeasures.Total Spend (7d)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [], \"Select\": []}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Spend by Decision Bucket (Linear 7d)'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 0
+        },
+        {
+          "x": 650,
+          "y": 200,
+          "z": 0,
+          "width": 610,
+          "height": 460,
+          "config": "{\"name\": \"p1_tbl\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 200, \"z\": 0, \"width\": 610, \"height\": 460, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"budget_decisions.campaign\"}, {\"queryRef\": \"budget_decisions.spend_7d\"}, {\"queryRef\": \"budget_decisions.clicks_7d\"}, {\"queryRef\": \"budget_decisions.roas_linear_7d\"}, {\"queryRef\": \"budget_decisions.decision_linear_7d\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [], \"Select\": []}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Top Campaigns by Spend (7d)'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 0
+        },
+        {
+          "x": 20,
+          "y": 670,
+          "z": 0,
+          "width": 1240,
+          "height": 40,
+          "config": "{\"name\": \"p1_note\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 670, \"z\": 0, \"width\": 1240, \"height\": 40, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Note: Cost is relative (not real currency). Order value is set so blended ROAS = 3.00 as an assumption. Campaigns are anonymous.\"}]}]}}]}}}",
+          "filters": "[]",
+          "tabOrder": 0
+        }
+      ],
+      "width": 1280,
+      "height": 720,
+      "displayOption": 1
+    },
+    {
+      "id": 1,
+      "name": "ReportSection2",
+      "displayName": "Attribution Comparison",
+      "filters": "[]",
+      "ordinal": 1,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 10,
+          "z": 0,
+          "width": 1240,
+          "height": 45,
+          "config": "{\"name\": \"p2_title\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 10, \"z\": 0, \"width\": 1240, \"height\": 45, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Attribution Model Comparison \\u2014 First-Click vs. Last-Click vs. Linear (7-Day)\"}]}]}}]}}}",
+          "filters": "[]",
+          "tabOrder": 0
+        },
+        {
+          "x": 20,
+          "y": 70,
+          "z": 0,
+          "width": 300,
+          "height": 130,
+          "config": "{\"name\": \"p2_slicer\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 70, \"z\": 0, \"width\": 300, \"height\": 130, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"attribution_long.model\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [], \"Select\": []}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Attribution Model'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 0
+        },
+        {
+          "x": 340,
+          "y": 70,
+          "z": 0,
+          "width": 920,
+          "height": 290,
+          "config": "{\"name\": \"p2_bar\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 340, \"y\": 70, \"z\": 0, \"width\": 920, \"height\": 290, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"attribution_long.decision\"}], \"Series\": [{\"queryRef\": \"attribution_long.model\"}], \"Y\": [{\"queryRef\": \"KeyMeasures.Model Conversions\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [], \"Select\": []}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Attributed Conversions by Decision & Model'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 0
+        },
+        {
+          "x": 20,
+          "y": 380,
+          "z": 0,
+          "width": 1240,
+          "height": 320,
+          "config": "{\"name\": \"p2_tbl\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 380, \"z\": 0, \"width\": 1240, \"height\": 320, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"budget_decisions.campaign\"}, {\"queryRef\": \"budget_decisions.clicks_7d\"}, {\"queryRef\": \"budget_decisions.spend_7d\"}, {\"queryRef\": \"budget_decisions.roas_first_click_7d\"}, {\"queryRef\": \"budget_decisions.roas_last_click_7d\"}, {\"queryRef\": \"budget_decisions.roas_linear_7d\"}, {\"queryRef\": \"budget_decisions.rank_shift_fc_vs_lc\"}, {\"queryRef\": \"budget_decisions.decision_first_click_7d\"}, {\"queryRef\": \"budget_decisions.decision_last_click_7d\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [], \"Select\": []}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Campaign Rank & ROAS Shifts (First-Click vs. Last-Click)'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 0
+        }
+      ],
+      "width": 1280,
+      "height": 720,
+      "displayOption": 1
+    },
+    {
+      "id": 2,
+      "name": "ReportSection3",
+      "displayName": "Budget Reallocation",
+      "filters": "[]",
+      "ordinal": 2,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 10,
+          "z": 0,
+          "width": 1240,
+          "height": 45,
+          "config": "{\"name\": \"p3_title\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 10, \"z\": 0, \"width\": 1240, \"height\": 45, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Budget Reallocation Scenario (20% Cut -> Scale, 0.85 Diminishing Returns)\"}]}]}}]}}}",
+          "filters": "[]",
+          "tabOrder": 0
+        },
+        {
+          "x": 20,
+          "y": 70,
+          "z": 0,
+          "width": 295,
+          "height": 110,
+          "config": "{\"name\": \"p3_c1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 70, \"z\": 0, \"width\": 295, \"height\": 110, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"KeyMeasures.Cut Pool Spend\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [], \"Select\": []}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Budget Reallocated'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 0
+        },
+        {
+          "x": 335,
+          "y": 70,
+          "z": 0,
+          "width": 295,
+          "height": 110,
+          "config": "{\"name\": \"p3_c2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 335, \"y\": 70, \"z\": 0, \"width\": 295, \"height\": 110, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"KeyMeasures.Assumed Revenue (Linear 7d)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [], \"Select\": []}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Current Revenue (Assumed)'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 0
+        },
+        {
+          "x": 650,
+          "y": 70,
+          "z": 0,
+          "width": 295,
+          "height": 110,
+          "config": "{\"name\": \"p3_c3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 70, \"z\": 0, \"width\": 295, \"height\": 110, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"KeyMeasures.Scenario Projected Revenue\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [], \"Select\": []}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Projected Revenue (Scenario)'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 0
+        },
+        {
+          "x": 965,
+          "y": 70,
+          "z": 0,
+          "width": 295,
+          "height": 110,
+          "config": "{\"name\": \"p3_c4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 965, \"y\": 70, \"z\": 0, \"width\": 295, \"height\": 110, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"KeyMeasures.Scenario Revenue Lift %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [], \"Select\": []}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Projected Revenue Lift %'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 0
+        },
+        {
+          "x": 20,
+          "y": 200,
+          "z": 0,
+          "width": 610,
+          "height": 460,
+          "config": "{\"name\": \"p3_bar1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 200, \"z\": 0, \"width\": 610, \"height\": 460, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"budget_decisions.decision_linear_7d\"}], \"Y\": [{\"queryRef\": \"KeyMeasures.Total Spend (7d)\"}, {\"queryRef\": \"KeyMeasures.Scenario New Spend\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [], \"Select\": []}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Current vs. New Spend by Decision Bucket'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 0
+        },
+        {
+          "x": 650,
+          "y": 200,
+          "z": 0,
+          "width": 610,
+          "height": 460,
+          "config": "{\"name\": \"p3_bar2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 200, \"z\": 0, \"width\": 610, \"height\": 460, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"budget_decisions.decision_linear_7d\"}], \"Y\": [{\"queryRef\": \"KeyMeasures.Assumed Revenue (Linear 7d)\"}, {\"queryRef\": \"KeyMeasures.Scenario Projected Revenue\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [], \"Select\": []}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Current vs. Projected Revenue by Decision Bucket'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 0
+        },
+        {
+          "x": 20,
+          "y": 670,
+          "z": 0,
+          "width": 1240,
+          "height": 40,
+          "config": "{\"name\": \"p3_note\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 670, \"z\": 0, \"width\": 1240, \"height\": 40, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Scenario disclaimer: Attribution is not causation; projected lift is an illustrative scenario assuming 0.85 diminishing returns on incremental Scale spend.\"}]}]}}]}}}",
+          "filters": "[]",
+          "tabOrder": 0
+        }
+      ],
+      "width": 1280,
+      "height": 720,
+      "displayOption": 1
+    }
+  ]
+}

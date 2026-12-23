@@ -1,0 +1,132 @@
+table KeyMeasures
+	lineageTag: 55555555-0001-4000-8000-000000000001
+
+	measure 'Total Spend (7d)' = SUM(budget_decisions[spend_7d])
+		formatString: 0.00
+		lineageTag: 55555555-0001-4000-8000-000000000002
+
+	measure 'Linear Conversions (7d)' = SUM(budget_decisions[linear_7d])
+		formatString: #,##0.0
+		lineageTag: 55555555-0001-4000-8000-000000000003
+
+	measure 'Assumed Order Value' = MAX(assumptions[assumed_order_value_7d])
+		formatString: 0.0000
+		lineageTag: 55555555-0001-4000-8000-000000000004
+
+	measure 'Assumed Revenue (Linear 7d)' = [Linear Conversions (7d)] * [Assumed Order Value]
+		formatString: 0.00
+		lineageTag: 55555555-0001-4000-8000-000000000005
+
+	measure 'Blended ROAS (Linear 7d)' = DIVIDE([Assumed Revenue (Linear 7d)], [Total Spend (7d)], 0)
+		formatString: 0.00
+		lineageTag: 55555555-0001-4000-8000-000000000006
+
+	measure 'Model Conversions' = SUM(attribution_long[conversions])
+		formatString: #,##0.0
+		lineageTag: 55555555-0001-4000-8000-000000000007
+
+	measure 'Model Assumed Revenue' = [Model Conversions] * [Assumed Order Value]
+		formatString: 0.00
+		lineageTag: 55555555-0001-4000-8000-000000000008
+
+	measure 'Model Blended ROAS' = DIVIDE([Model Assumed Revenue], SUM(attribution_long[spend]), 0)
+		formatString: 0.00
+		lineageTag: 55555555-0001-4000-8000-000000000009
+
+	measure 'Reallocation Pct' = 0.20
+		formatString: 0.0%
+		lineageTag: 55555555-0001-4000-8000-000000000010
+
+	measure 'Diminishing Returns Factor' = 0.85
+		formatString: 0.00
+		lineageTag: 55555555-0001-4000-8000-000000000011
+
+	measure 'Cut Pool Spend' =
+			[Reallocation Pct] * CALCULATE(
+			    SUM(budget_decisions[spend_7d]),
+			    budget_decisions[decision_linear_7d] = "Cut"
+			)
+		formatString: 0.00
+		lineageTag: 55555555-0001-4000-8000-000000000012
+
+	measure 'Scale Total Spend' =
+			CALCULATE(
+			    SUM(budget_decisions[spend_7d]),
+			    budget_decisions[decision_linear_7d] = "Scale"
+			)
+		formatString: 0.00
+		lineageTag: 55555555-0001-4000-8000-000000000013
+
+	measure 'Scenario Spend Change' =
+			SUMX(
+			    budget_decisions,
+			    VAR dec = budget_decisions[decision_linear_7d]
+			    VAR sp = budget_decisions[spend_7d]
+			    RETURN
+			        IF(
+			            dec = "Cut",
+			            -[Reallocation Pct] * sp,
+			            IF(
+			                dec = "Scale",
+			                [Cut Pool Spend] * DIVIDE(sp, [Scale Total Spend], 0),
+			                0
+			            )
+			        )
+			)
+		formatString: 0.00
+		lineageTag: 55555555-0001-4000-8000-000000000014
+
+	measure 'Scenario New Spend' = [Total Spend (7d)] + [Scenario Spend Change]
+		formatString: 0.00
+		lineageTag: 55555555-0001-4000-8000-000000000015
+
+	measure 'Scenario Projected Revenue' =
+			SUMX(
+			    budget_decisions,
+			    VAR dec = budget_decisions[decision_linear_7d]
+			    VAR sp = budget_decisions[spend_7d]
+			    VAR roas = COALESCE(budget_decisions[roas_linear_7d], 0)
+			    VAR rev_before = budget_decisions[linear_7d] * [Assumed Order Value]
+			    VAR sc =
+			        IF(
+			            dec = "Cut",
+			            -[Reallocation Pct] * sp,
+			            IF(
+			                dec = "Scale",
+			                [Cut Pool Spend] * DIVIDE(sp, [Scale Total Spend], 0),
+			                0
+			            )
+			        )
+			    RETURN
+			        IF(
+			            sc > 0,
+			            rev_before + sc * roas * [Diminishing Returns Factor],
+			            IF(sc < 0, (sp + sc) * roas, rev_before)
+			        )
+			)
+		formatString: 0.00
+		lineageTag: 55555555-0001-4000-8000-000000000016
+
+	measure 'Scenario Revenue Lift %' =
+			DIVIDE(
+			    [Scenario Projected Revenue] - [Assumed Revenue (Linear 7d)],
+			    [Assumed Revenue (Linear 7d)],
+			    0
+			)
+		formatString: 0.0%
+		lineageTag: 55555555-0001-4000-8000-000000000017
+
+	measure 'Scenario Blended ROAS' = DIVIDE([Scenario Projected Revenue], [Scenario New Spend], 0)
+		formatString: 0.00
+		lineageTag: 55555555-0001-4000-8000-000000000018
+
+	column Value
+		dataType: int64
+		isHidden
+		lineageTag: 55555555-0001-4000-8000-000000000099
+		summarizeBy: none
+		sourceColumn: Value
+
+	partition KeyMeasures = calculated
+		mode: import
+		source = { (1) }
