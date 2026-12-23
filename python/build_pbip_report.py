@@ -6,6 +6,41 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 OUT_PATH = PROJECT_ROOT / "powerbi" / "criteo_attribution.Report" / "report.json"
 
+MEASURE_TABLES = {"KeyMeasures"}
+
+
+def build_prototype_query(projections: dict) -> dict:
+    """Build a valid Power BI prototypeQuery from visual projections."""
+    aliases: dict[str, str] = {}
+    from_list = []
+    select_list = []
+    seen_refs = set()
+
+    for items in projections.values():
+        for item in items:
+            ref = item["queryRef"]
+            if ref in seen_refs:
+                continue
+            seen_refs.add(ref)
+            entity, prop = ref.split(".", 1)
+            if entity not in aliases:
+                alias = f"t{len(aliases)}"
+                aliases[entity] = alias
+                from_list.append({"Name": alias, "Entity": entity, "Type": 0})
+            alias = aliases[entity]
+            kind = "Measure" if entity in MEASURE_TABLES else "Column"
+            select_list.append(
+                {
+                    kind: {
+                        "Expression": {"SourceRef": {"Source": alias}},
+                        "Property": prop,
+                    },
+                    "Name": ref,
+                }
+            )
+
+    return {"Version": 2, "From": from_list, "Select": select_list}
+
 
 def visual(name, x, y, w, h, vtype, title, projections):
     cfg = {
@@ -16,7 +51,7 @@ def visual(name, x, y, w, h, vtype, title, projections):
         "singleVisual": {
             "visualType": vtype,
             "projections": projections,
-            "prototypeQuery": {"Version": 2, "From": [], "Select": []},
+            "prototypeQuery": build_prototype_query(projections),
             "vcObjects": {
                 "title": [
                     {
@@ -116,7 +151,7 @@ def main():
             "clusteredBarChart",
             "Spend by Decision Bucket (Linear 7d)",
             {
-                "Category": [{"queryRef": "budget_decisions.decision_linear_7d"}],
+                "Category": [{"queryRef": "budget_decisions.decision_linear_7d", "active": True}],
                 "Y": [{"queryRef": "KeyMeasures.Total Spend (7d)"}],
             },
         ),
@@ -165,7 +200,7 @@ def main():
             130,
             "slicer",
             "Attribution Model",
-            {"Values": [{"queryRef": "attribution_long.model"}]},
+            {"Values": [{"queryRef": "attribution_long.model", "active": True}]},
         ),
         visual(
             "p2_bar",
@@ -176,7 +211,7 @@ def main():
             "clusteredColumnChart",
             "Attributed Conversions by Decision & Model",
             {
-                "Category": [{"queryRef": "attribution_long.decision"}],
+                "Category": [{"queryRef": "attribution_long.decision", "active": True}],
                 "Series": [{"queryRef": "attribution_long.model"}],
                 "Y": [{"queryRef": "KeyMeasures.Model Conversions"}],
             },
@@ -254,7 +289,7 @@ def main():
             "clusteredColumnChart",
             "Current vs. New Spend by Decision Bucket",
             {
-                "Category": [{"queryRef": "budget_decisions.decision_linear_7d"}],
+                "Category": [{"queryRef": "budget_decisions.decision_linear_7d", "active": True}],
                 "Y": [
                     {"queryRef": "KeyMeasures.Total Spend (7d)"},
                     {"queryRef": "KeyMeasures.Scenario New Spend"},
@@ -270,7 +305,7 @@ def main():
             "clusteredColumnChart",
             "Current vs. Projected Revenue by Decision Bucket",
             {
-                "Category": [{"queryRef": "budget_decisions.decision_linear_7d"}],
+                "Category": [{"queryRef": "budget_decisions.decision_linear_7d", "active": True}],
                 "Y": [
                     {"queryRef": "KeyMeasures.Assumed Revenue (Linear 7d)"},
                     {"queryRef": "KeyMeasures.Scenario Projected Revenue"},
