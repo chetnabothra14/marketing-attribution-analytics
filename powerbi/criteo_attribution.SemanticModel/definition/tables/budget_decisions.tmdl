@@ -136,3 +136,4 @@ table budget_decisions
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"campaign", Int64.Type}, {"impressions_7d", Int64.Type}, {"clicks_7d", Int64.Type}, {"spend_7d", type number}, {"meets_volume_threshold", type logical}, {"first_click_7d", type number}, {"last_click_7d", type number}, {"linear_7d", type number}, {"roas_first_click_7d", type number}, {"roas_last_click_7d", type number}, {"roas_linear_7d", type number}, {"roas_first_click_14d", type number}, {"roas_last_click_14d", type number}, {"roas_linear_14d", type number}, {"rank_first_click_7d", Int64.Type}, {"rank_last_click_7d", Int64.Type}, {"rank_linear_7d", Int64.Type}, {"rank_shift_fc_vs_lc", Int64.Type}, {"decision_first_click_7d", type text}, {"decision_last_click_7d", type text}, {"decision_linear_7d", type text}})
 				in
 				    #"Changed Type"
+

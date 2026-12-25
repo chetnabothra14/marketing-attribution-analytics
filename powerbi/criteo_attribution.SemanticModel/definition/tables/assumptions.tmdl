@@ -52,3 +52,4 @@ table assumptions
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"eligible_conversions_7d", Int64.Type}, {"total_spend_7d", type number}, {"assumed_order_value_7d", type number}, {"eligible_conversions_14d", Int64.Type}, {"total_spend_14d", type number}, {"assumed_order_value_14d", type number}, {"target_blended_roas", type number}})
 				in
 				    #"Changed Type"
+

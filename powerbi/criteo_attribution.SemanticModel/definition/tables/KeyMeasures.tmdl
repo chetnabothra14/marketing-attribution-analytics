@@ -121,12 +121,11 @@ table KeyMeasures
 		lineageTag: 55555555-0001-4000-8000-000000000018
 
 	column Value
-		dataType: int64
-		isHidden
-		lineageTag: 55555555-0001-4000-8000-000000000099
-		summarizeBy: none
-		sourceColumn: Value
+		lineageTag: f4174e59-6f07-427a-b5b7-6ee2c66eb22f
+		isNameInferred
+		sourceColumn: [Value]
 
 	partition KeyMeasures = calculated
 		mode: import
 		source = { (1) }
+

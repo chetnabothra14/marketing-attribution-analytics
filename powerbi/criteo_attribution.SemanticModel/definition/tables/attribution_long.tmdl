@@ -52,3 +52,4 @@ table attribution_long
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"campaign", Int64.Type}, {"model", type text}, {"window_days", Int64.Type}, {"spend", type number}, {"conversions", type number}, {"roas", type number}, {"decision", type text}})
 				in
 				    #"Changed Type"
+
