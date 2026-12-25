@@ -14,7 +14,22 @@
     "query": {
       "queryState": {
         "Values": {
-          "projections": []
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KeyMeasures"
+                    }
+                  },
+                  "Property": "Scenario Projected Revenue"
+                }
+              },
+              "queryRef": "KeyMeasures.Scenario Projected Revenue",
+              "nativeQueryRef": "Scenario Projected Revenue"
+            }
+          ]
         }
       }
     },

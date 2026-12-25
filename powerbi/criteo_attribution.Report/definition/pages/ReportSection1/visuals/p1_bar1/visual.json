@@ -14,10 +14,41 @@
     "query": {
       "queryState": {
         "Category": {
-          "projections": []
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "budget_decisions"
+                    }
+                  },
+                  "Property": "decision_linear_7d"
+                }
+              },
+              "queryRef": "budget_decisions.decision_linear_7d",
+              "nativeQueryRef": "decision_linear_7d",
+              "active": true
+            }
+          ]
         },
         "Y": {
-          "projections": []
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KeyMeasures"
+                    }
+                  },
+                  "Property": "Total Spend (7d)"
+                }
+              },
+              "queryRef": "KeyMeasures.Total Spend (7d)",
+              "nativeQueryRef": "Total Spend (7d)"
+            }
+          ]
         }
       }
     },

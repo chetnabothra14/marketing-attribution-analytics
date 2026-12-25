@@ -1,0 +1,100 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "ac_col",
+  "position": {
+    "x": 20,
+    "y": 20,
+    "z": 0,
+    "height": 340,
+    "width": 610
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "campaign_attribution"
+                    }
+                  },
+                  "Property": "decision_linear_7d"
+                }
+              },
+              "queryRef": "campaign_attribution.decision_linear_7d"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "campaign_attribution"
+                    }
+                  },
+                  "Property": "First-Click Conversions"
+                }
+              },
+              "queryRef": "campaign_attribution.First-Click Conversions"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "campaign_attribution"
+                    }
+                  },
+                  "Property": "Last-Click Conversions"
+                }
+              },
+              "queryRef": "campaign_attribution.Last-Click Conversions"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "campaign_attribution"
+                    }
+                  },
+                  "Property": "Linear Conversions"
+                }
+              },
+              "queryRef": "campaign_attribution.Linear Conversions"
+            }
+          ]
+        }
+      }
+    },
+    "vcObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Attributed Conversions by Model (7d)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

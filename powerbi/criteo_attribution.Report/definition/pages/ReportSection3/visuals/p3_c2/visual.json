@@ -14,7 +14,22 @@
     "query": {
       "queryState": {
         "Values": {
-          "projections": []
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KeyMeasures"
+                    }
+                  },
+                  "Property": "Assumed Revenue (Linear 7d)"
+                }
+              },
+              "queryRef": "KeyMeasures.Assumed Revenue (Linear 7d)",
+              "nativeQueryRef": "Assumed Revenue (Linear 7d)"
+            }
+          ]
         }
       }
     },

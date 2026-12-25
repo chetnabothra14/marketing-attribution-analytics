@@ -1,0 +1,13 @@
+table Param_ReallocationPct
+	lineageTag: 11111111-1111-1111-1111-111111111103
+
+	measure 'Reallocation Pct Value' = SELECTEDVALUE(Param_ReallocationPct[ReallocationPct], 0.20)
+		formatString: 0%
+
+	column ReallocationPct
+		dataType: double
+		formatString: 0%
+
+	partition Param_ReallocationPct = calculated
+		mode: import
+		source = GENERATESERIES(0, 0.5, 0.05)

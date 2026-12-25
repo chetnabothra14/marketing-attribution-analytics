@@ -1,0 +1,109 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "br_kpis",
+  "position": {
+    "x": 650,
+    "y": 160,
+    "z": 0,
+    "height": 520,
+    "width": 610
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "campaign_attribution"
+                    }
+                  },
+                  "Property": "decision_linear_7d"
+                }
+              },
+              "queryRef": "campaign_attribution.decision_linear_7d"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "campaign_attribution"
+                    }
+                  },
+                  "Property": "Total Spend"
+                }
+              },
+              "queryRef": "campaign_attribution.Total Spend"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "campaign_attribution"
+                    }
+                  },
+                  "Property": "Current Revenue (Linear)"
+                }
+              },
+              "queryRef": "campaign_attribution.Current Revenue (Linear)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "campaign_attribution"
+                    }
+                  },
+                  "Property": "Projected Revenue (Linear)"
+                }
+              },
+              "queryRef": "campaign_attribution.Projected Revenue (Linear)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "campaign_attribution"
+                    }
+                  },
+                  "Property": "Projected ROAS (Linear)"
+                }
+              },
+              "queryRef": "campaign_attribution.Projected ROAS (Linear)"
+            }
+          ]
+        }
+      }
+    },
+    "vcObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scenario Summary by Decision Group'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

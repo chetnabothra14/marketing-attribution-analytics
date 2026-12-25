@@ -1,0 +1,13 @@
+table Param_DimReturns
+	lineageTag: 11111111-1111-1111-1111-111111111104
+
+	measure 'Dim Returns Value' = SELECTEDVALUE(Param_DimReturns[DimReturns], 0.85)
+		formatString: 0.00
+
+	column DimReturns
+		dataType: double
+		formatString: 0.00
+
+	partition Param_DimReturns = calculated
+		mode: import
+		source = GENERATESERIES(0.5, 1.0, 0.05)

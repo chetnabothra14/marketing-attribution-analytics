@@ -1,0 +1,57 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "ov_ctr",
+  "position": {
+    "x": 950,
+    "y": 20,
+    "z": 0,
+    "height": 120,
+    "width": 310
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "campaign_attribution"
+                    }
+                  },
+                  "Property": "CTR"
+                }
+              },
+              "queryRef": "campaign_attribution.CTR"
+            }
+          ]
+        }
+      }
+    },
+    "vcObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Blended CTR (7d)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

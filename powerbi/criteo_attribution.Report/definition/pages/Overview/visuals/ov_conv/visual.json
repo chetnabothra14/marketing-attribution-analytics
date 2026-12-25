@@ -1,0 +1,57 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "ov_conv",
+  "position": {
+    "x": 330,
+    "y": 20,
+    "z": 0,
+    "height": 120,
+    "width": 290
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "campaign_attribution"
+                    }
+                  },
+                  "Property": "Linear Conversions"
+                }
+              },
+              "queryRef": "campaign_attribution.Linear Conversions"
+            }
+          ]
+        }
+      }
+    },
+    "vcObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Eligible Conversions (7d)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

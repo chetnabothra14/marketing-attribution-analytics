@@ -14,7 +14,22 @@
     "query": {
       "queryState": {
         "Values": {
-          "projections": []
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KeyMeasures"
+                    }
+                  },
+                  "Property": "Cut Pool Spend"
+                }
+              },
+              "queryRef": "KeyMeasures.Cut Pool Spend",
+              "nativeQueryRef": "Cut Pool Spend"
+            }
+          ]
         }
       }
     },

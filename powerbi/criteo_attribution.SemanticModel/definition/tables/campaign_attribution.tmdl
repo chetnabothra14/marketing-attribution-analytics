@@ -1,0 +1,166 @@
+table campaign_attribution
+	lineageTag: 11111111-1111-1111-1111-111111111101
+
+	measure 'Total Spend' = SUM(campaign_attribution[spend_7d])
+		formatString: #,##0.00
+		lineageTag: 22222222-0000-0000-0000-000000000001
+
+	measure 'Total Impressions' = SUM(campaign_attribution[impressions_7d])
+		formatString: #,##0
+		lineageTag: 22222222-0000-0000-0000-000000000002
+
+	measure 'Total Clicks' = SUM(campaign_attribution[clicks_7d])
+		formatString: #,##0
+		lineageTag: 22222222-0000-0000-0000-000000000003
+
+	measure 'CTR' = DIVIDE([Total Clicks], [Total Impressions], 0)
+		formatString: 0.00%
+		lineageTag: 22222222-0000-0000-0000-000000000004
+
+	measure 'First-Click Conversions' = SUM(campaign_attribution[first_click_7d])
+		formatString: #,##0.0
+		lineageTag: 22222222-0000-0000-0000-000000000005
+
+	measure 'Last-Click Conversions' = SUM(campaign_attribution[last_click_7d])
+		formatString: #,##0.0
+		lineageTag: 22222222-0000-0000-0000-000000000006
+
+	measure 'Linear Conversions' = SUM(campaign_attribution[linear_7d])
+		formatString: #,##0.0
+		lineageTag: 22222222-0000-0000-0000-000000000007
+
+	measure 'Assumed Order Value' = SELECTEDVALUE(Param_OrderValue[OrderValue], MAX(assumptions[assumed_order_value_7d]))
+		formatString: 0.0000
+		lineageTag: 22222222-0000-0000-0000-000000000008
+
+	measure 'ROAS (First-Click)' = DIVIDE([First-Click Conversions] * [Assumed Order Value], [Total Spend], 0)
+		formatString: 0.00
+		lineageTag: 22222222-0000-0000-0000-000000000009
+
+	measure 'ROAS (Last-Click)' = DIVIDE([Last-Click Conversions] * [Assumed Order Value], [Total Spend], 0)
+		formatString: 0.00
+		lineageTag: 22222222-0000-0000-0000-000000000010
+
+	measure 'ROAS (Linear)' = DIVIDE([Linear Conversions] * [Assumed Order Value], [Total Spend], 0)
+		formatString: 0.00
+		lineageTag: 22222222-0000-0000-0000-000000000011
+
+	measure 'CAC Proxy (Linear)' = DIVIDE([Total Spend], [Linear Conversions], 0)
+		formatString: 0.0000
+		lineageTag: 22222222-0000-0000-0000-000000000012
+
+	measure 'Reallocated Pool' = CALCULATE([Total Spend], campaign_attribution[decision_linear_7d] = "Cut") * [Reallocation Pct Value]
+		formatString: 0.00
+		lineageTag: 22222222-0000-0000-0000-000000000013
+
+	measure 'Current Revenue (Linear)' = [Linear Conversions] * [Assumed Order Value]
+		formatString: #,##0.00
+		lineageTag: 22222222-0000-0000-0000-000000000014
+
+	measure 'Projected Revenue (Linear)' =
+		VAR Pct = [Reallocation Pct Value]
+		VAR DimF = [Dim Returns Value]
+		VAR CutRev = CALCULATE([Current Revenue (Linear)], campaign_attribution[decision_linear_7d] = "Cut")
+		VAR ScaleRev = CALCULATE([Current Revenue (Linear)], campaign_attribution[decision_linear_7d] = "Scale")
+		VAR ScaleSpend = CALCULATE([Total Spend], campaign_attribution[decision_linear_7d] = "Scale")
+		VAR OtherRev = CALCULATE([Current Revenue (Linear)], NOT(campaign_attribution[decision_linear_7d] IN {"Cut", "Scale"}))
+		VAR Pool = [Reallocated Pool]
+		VAR NewCutRev = CutRev * (1 - Pct)
+		VAR NewScaleRev = ScaleRev * (1 + DIVIDE(Pool, ScaleSpend, 0) * DimF)
+		RETURN NewCutRev + NewScaleRev + OtherRev
+		formatString: #,##0.00
+		lineageTag: 22222222-0000-0000-0000-000000000015
+
+	measure 'Projected ROAS (Linear)' = DIVIDE([Projected Revenue (Linear)], [Total Spend], 0)
+		formatString: 0.00
+		lineageTag: 22222222-0000-0000-0000-000000000016
+
+	measure 'Projected Lift %' = DIVIDE([Projected Revenue (Linear)] - [Current Revenue (Linear)], [Current Revenue (Linear)], 0)
+		formatString: 0.00%
+		lineageTag: 22222222-0000-0000-0000-000000000017
+
+	column campaign
+		dataType: string
+		sourceColumn: campaign
+
+	column impressions_7d
+		dataType: int64
+		sourceColumn: impressions_7d
+
+	column clicks_7d
+		dataType: int64
+		sourceColumn: clicks_7d
+
+	column ctr
+		dataType: double
+		sourceColumn: ctr
+
+	column spend_7d
+		dataType: double
+		sourceColumn: spend_7d
+
+	column meets_volume_threshold
+		dataType: boolean
+		sourceColumn: meets_volume_threshold
+
+	column first_click_7d
+		dataType: double
+		sourceColumn: first_click_7d
+
+	column last_click_7d
+		dataType: double
+		sourceColumn: last_click_7d
+
+	column linear_7d
+		dataType: double
+		sourceColumn: linear_7d
+
+	column roas_first_click_7d
+		dataType: double
+		sourceColumn: roas_first_click_7d
+
+	column roas_last_click_7d
+		dataType: double
+		sourceColumn: roas_last_click_7d
+
+	column roas_linear_7d
+		dataType: double
+		sourceColumn: roas_linear_7d
+
+	column rank_first_click_7d
+		dataType: int64
+		sourceColumn: rank_first_click_7d
+
+	column rank_last_click_7d
+		dataType: int64
+		sourceColumn: rank_last_click_7d
+
+	column rank_linear_7d
+		dataType: int64
+		sourceColumn: rank_linear_7d
+
+	column rank_shift_fc_vs_lc
+		dataType: int64
+		sourceColumn: rank_shift_fc_vs_lc
+
+	column decision_linear_7d
+		dataType: string
+		sourceColumn: decision_linear_7d
+
+	column decision_last_click_7d
+		dataType: string
+		sourceColumn: decision_last_click_7d
+
+	column decision_first_click_7d
+		dataType: string
+		sourceColumn: decision_first_click_7d
+
+	partition campaign_attribution = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents("C:\\Users\\chetn\\.gemini\\antigravity\\scratch\\marketing-attribution-analytics\\powerbi\\data\\campaign_attribution.csv"),[Delimiter=",", Columns=19, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Typed = Table.TransformColumnTypes(Promoted, {{"campaign", type text}, {"impressions_7d", Int64.Type}, {"clicks_7d", Int64.Type}, {"ctr", type number}, {"spend_7d", type number}, {"meets_volume_threshold", type logical}, {"first_click_7d", type number}, {"last_click_7d", type number}, {"linear_7d", type number}, {"roas_first_click_7d", type number}, {"roas_last_click_7d", type number}, {"roas_linear_7d", type number}, {"rank_first_click_7d", Int64.Type}, {"rank_last_click_7d", Int64.Type}, {"rank_linear_7d", Int64.Type}, {"rank_shift_fc_vs_lc", Int64.Type}, {"decision_linear_7d", type text}, {"decision_last_click_7d", type text}, {"decision_first_click_7d", type text}})
+			in
+			    Typed

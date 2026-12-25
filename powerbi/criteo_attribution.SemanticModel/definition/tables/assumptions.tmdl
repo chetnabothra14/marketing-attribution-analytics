@@ -1,55 +1,40 @@
 table assumptions
-	lineageTag: 22222222-0001-4000-8000-000000000001
+	lineageTag: 11111111-1111-1111-1111-111111111102
 
 	column eligible_conversions_7d
 		dataType: int64
-		lineageTag: 22222222-0001-4000-8000-000000000002
-		summarizeBy: none
 		sourceColumn: eligible_conversions_7d
 
 	column total_spend_7d
 		dataType: double
-		lineageTag: 22222222-0001-4000-8000-000000000003
-		summarizeBy: none
 		sourceColumn: total_spend_7d
 
 	column assumed_order_value_7d
 		dataType: double
-		lineageTag: 22222222-0001-4000-8000-000000000004
-		summarizeBy: none
 		sourceColumn: assumed_order_value_7d
 
 	column eligible_conversions_14d
 		dataType: int64
-		lineageTag: 22222222-0001-4000-8000-000000000005
-		summarizeBy: none
 		sourceColumn: eligible_conversions_14d
 
 	column total_spend_14d
 		dataType: double
-		lineageTag: 22222222-0001-4000-8000-000000000006
-		summarizeBy: none
 		sourceColumn: total_spend_14d
 
 	column assumed_order_value_14d
 		dataType: double
-		lineageTag: 22222222-0001-4000-8000-000000000007
-		summarizeBy: none
 		sourceColumn: assumed_order_value_14d
 
 	column target_blended_roas
 		dataType: double
-		lineageTag: 22222222-0001-4000-8000-000000000008
-		summarizeBy: none
 		sourceColumn: target_blended_roas
 
 	partition assumptions = m
 		mode: import
 		source =
-				let
-				    Source = Csv.Document(File.Contents(DataFolder & "\assumptions.csv"), [Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
-				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"eligible_conversions_7d", Int64.Type}, {"total_spend_7d", type number}, {"assumed_order_value_7d", type number}, {"eligible_conversions_14d", Int64.Type}, {"total_spend_14d", type number}, {"assumed_order_value_14d", type number}, {"target_blended_roas", type number}})
-				in
-				    #"Changed Type"
-
+			let
+			    Source = Csv.Document(File.Contents("C:\\Users\\chetn\\.gemini\\antigravity\\scratch\\marketing-attribution-analytics\\powerbi\\data\\assumptions.csv"),[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Typed = Table.TransformColumnTypes(Promoted, {{"eligible_conversions_7d", Int64.Type}, {"total_spend_7d", type number}, {"assumed_order_value_7d", type number}, {"eligible_conversions_14d", Int64.Type}, {"total_spend_14d", type number}, {"assumed_order_value_14d", type number}, {"target_blended_roas", type number}})
+			in
+			    Typed

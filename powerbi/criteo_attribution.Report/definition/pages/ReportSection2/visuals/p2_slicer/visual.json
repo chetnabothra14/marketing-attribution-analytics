@@ -14,7 +14,23 @@
     "query": {
       "queryState": {
         "Values": {
-          "projections": []
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "attribution_long"
+                    }
+                  },
+                  "Property": "model"
+                }
+              },
+              "queryRef": "attribution_long.model",
+              "nativeQueryRef": "model",
+              "active": true
+            }
+          ]
         }
       }
     },

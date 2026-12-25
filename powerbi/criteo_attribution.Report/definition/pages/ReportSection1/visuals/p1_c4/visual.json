@@ -14,7 +14,22 @@
     "query": {
       "queryState": {
         "Values": {
-          "projections": []
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KeyMeasures"
+                    }
+                  },
+                  "Property": "Assumed Order Value"
+                }
+              },
+              "queryRef": "KeyMeasures.Assumed Order Value",
+              "nativeQueryRef": "Assumed Order Value"
+            }
+          ]
         }
       }
     },

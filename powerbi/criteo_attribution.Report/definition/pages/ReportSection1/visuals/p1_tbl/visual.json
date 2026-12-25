@@ -14,7 +14,78 @@
     "query": {
       "queryState": {
         "Values": {
-          "projections": []
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "budget_decisions"
+                    }
+                  },
+                  "Property": "campaign"
+                }
+              },
+              "queryRef": "budget_decisions.campaign",
+              "nativeQueryRef": "campaign"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "budget_decisions"
+                    }
+                  },
+                  "Property": "spend_7d"
+                }
+              },
+              "queryRef": "budget_decisions.spend_7d",
+              "nativeQueryRef": "spend_7d"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "budget_decisions"
+                    }
+                  },
+                  "Property": "clicks_7d"
+                }
+              },
+              "queryRef": "budget_decisions.clicks_7d",
+              "nativeQueryRef": "clicks_7d"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "budget_decisions"
+                    }
+                  },
+                  "Property": "roas_linear_7d"
+                }
+              },
+              "queryRef": "budget_decisions.roas_linear_7d",
+              "nativeQueryRef": "roas_linear_7d"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "budget_decisions"
+                    }
+                  },
+                  "Property": "decision_linear_7d"
+                }
+              },
+              "queryRef": "budget_decisions.decision_linear_7d",
+              "nativeQueryRef": "decision_linear_7d"
+            }
+          ]
         }
       }
     },

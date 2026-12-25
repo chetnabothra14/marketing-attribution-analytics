@@ -1,70 +1,77 @@
-"""Export mart tables to data/powerbi/ CSVs for the Power BI PBIP semantic model."""
+"""Export PostgreSQL mart tables to powerbi/data CSVs for the PBIP semantic model."""
 
 import csv
 import os
+import sys
 from pathlib import Path
 
-import psycopg
 from dotenv import load_dotenv
+import psycopg
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-OUT_DIR = PROJECT_ROOT / "data" / "powerbi"
+OUT_DIR = PROJECT_ROOT / "powerbi" / "data"
 
 
-def export_query(cur, sql: str, out_path: Path) -> int:
+def export_query(cur, sql: str, dest: Path) -> int:
     cur.execute(sql)
     cols = [d.name for d in cur.description]
     rows = cur.fetchall()
-    with open(out_path, "w", newline="", encoding="utf-8") as f:
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with open(dest, "w", encoding="utf-8", newline="") as f:
         writer = csv.writer(f)
         writer.writerow(cols)
         writer.writerows(rows)
+    print(f"Exported {len(rows)} rows -> {dest}")
     return len(rows)
 
 
-def main():
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
+def main() -> int:
     load_dotenv(PROJECT_ROOT / ".env")
     conn = psycopg.connect(
         host=os.getenv("PGHOST", "localhost"),
-        port=os.getenv("PGPORT", "5433"),
+        port=os.getenv("PGPORT", "5432"),
         dbname=os.getenv("PGDATABASE", "criteo_attr"),
         user=os.getenv("PGUSER", "postgres"),
         password=os.getenv("PGPASSWORD"),
     )
-    with conn.cursor() as cur:
-        n1 = export_query(cur, "SELECT * FROM mart.assumptions", OUT_DIR / "assumptions.csv")
-        n2 = export_query(
-            cur,
-            "SELECT * FROM mart.budget_decisions ORDER BY spend_7d DESC",
-            OUT_DIR / "budget_decisions.csv",
-        )
-        n3 = export_query(
-            cur,
-            """
-            SELECT campaign, 'First-Click' AS model, 7 AS window_days,
-                   spend_7d AS spend, first_click_7d AS conversions,
-                   COALESCE(roas_first_click_7d, 0) AS roas,
-                   decision_first_click_7d AS decision
-            FROM mart.budget_decisions
-            UNION ALL
-            SELECT campaign, 'Last-Click' AS model, 7 AS window_days,
-                   spend_7d AS spend, last_click_7d AS conversions,
-                   COALESCE(roas_last_click_7d, 0) AS roas,
-                   decision_last_click_7d AS decision
-            FROM mart.budget_decisions
-            UNION ALL
-            SELECT campaign, 'Linear' AS model, 7 AS window_days,
-                   spend_7d AS spend, linear_7d AS conversions,
-                   COALESCE(roas_linear_7d, 0) AS roas,
-                   decision_linear_7d AS decision
-            FROM mart.budget_decisions
-            """,
-            OUT_DIR / "attribution_long.csv",
-        )
-    conn.close()
-    print(f"Exported assumptions ({n1}), budget_decisions ({n2}), attribution_long ({n3}) to {OUT_DIR}")
+    with conn:
+        with conn.cursor() as cur:
+            export_query(
+                cur,
+                """
+                SELECT
+                    b.campaign::TEXT AS campaign,
+                    b.impressions_7d,
+                    b.clicks_7d,
+                    COALESCE(k.ctr, 0.0) AS ctr,
+                    b.spend_7d,
+                    b.meets_volume_threshold,
+                    b.first_click_7d,
+                    b.last_click_7d,
+                    b.linear_7d,
+                    COALESCE(b.roas_first_click_7d, 0.0) AS roas_first_click_7d,
+                    COALESCE(b.roas_last_click_7d, 0.0) AS roas_last_click_7d,
+                    COALESCE(b.roas_linear_7d, 0.0) AS roas_linear_7d,
+                    b.rank_first_click_7d,
+                    b.rank_last_click_7d,
+                    b.rank_linear_7d,
+                    b.rank_shift_fc_vs_lc,
+                    b.decision_linear_7d,
+                    b.decision_last_click_7d,
+                    b.decision_first_click_7d
+                FROM mart.budget_decisions b
+                LEFT JOIN mart.campaign_kpis k ON k.campaign = b.campaign
+                ORDER BY b.spend_7d DESC;
+                """,
+                OUT_DIR / "campaign_attribution.csv",
+            )
+            export_query(
+                cur,
+                "SELECT * FROM mart.assumptions;",
+                OUT_DIR / "assumptions.csv",
+            )
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

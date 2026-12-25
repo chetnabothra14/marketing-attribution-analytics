@@ -1,0 +1,10 @@
+table Param_OrderValue
+	lineageTag: 11111111-1111-1111-1111-111111111105
+
+	column OrderValue
+		dataType: double
+		formatString: 0.0000
+
+	partition Param_OrderValue = calculated
+		mode: import
+		source = GENERATESERIES(0.02, 0.08, 0.005)

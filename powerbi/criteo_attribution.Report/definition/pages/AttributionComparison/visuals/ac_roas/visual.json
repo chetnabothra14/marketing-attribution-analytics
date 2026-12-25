@@ -1,0 +1,100 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "ac_roas",
+  "position": {
+    "x": 650,
+    "y": 20,
+    "z": 0,
+    "height": 340,
+    "width": 610
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "campaign_attribution"
+                    }
+                  },
+                  "Property": "decision_linear_7d"
+                }
+              },
+              "queryRef": "campaign_attribution.decision_linear_7d"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "campaign_attribution"
+                    }
+                  },
+                  "Property": "ROAS (First-Click)"
+                }
+              },
+              "queryRef": "campaign_attribution.ROAS (First-Click)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "campaign_attribution"
+                    }
+                  },
+                  "Property": "ROAS (Last-Click)"
+                }
+              },
+              "queryRef": "campaign_attribution.ROAS (Last-Click)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "campaign_attribution"
+                    }
+                  },
+                  "Property": "ROAS (Linear)"
+                }
+              },
+              "queryRef": "campaign_attribution.ROAS (Linear)"
+            }
+          ]
+        }
+      }
+    },
+    "vcObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'ROAS by Model & Decision Group'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

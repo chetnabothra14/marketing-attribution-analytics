@@ -14,13 +14,59 @@
     "query": {
       "queryState": {
         "Category": {
-          "projections": []
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "attribution_long"
+                    }
+                  },
+                  "Property": "decision"
+                }
+              },
+              "queryRef": "attribution_long.decision",
+              "nativeQueryRef": "decision",
+              "active": true
+            }
+          ]
         },
         "Series": {
-          "projections": []
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "attribution_long"
+                    }
+                  },
+                  "Property": "model"
+                }
+              },
+              "queryRef": "attribution_long.model",
+              "nativeQueryRef": "model"
+            }
+          ]
         },
         "Y": {
-          "projections": []
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KeyMeasures"
+                    }
+                  },
+                  "Property": "Model Conversions"
+                }
+              },
+              "queryRef": "KeyMeasures.Model Conversions",
+              "nativeQueryRef": "Model Conversions"
+            }
+          ]
         }
       }
     },

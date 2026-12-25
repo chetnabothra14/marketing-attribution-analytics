@@ -6,12 +6,8 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_QueryOrder = ["DataFolder","assumptions","budget_decisions","attribution_long"]
-
-annotation PBI_ProTooling = ["DevMode"]
-
+ref table campaign_attribution
 ref table assumptions
-ref table budget_decisions
-ref table attribution_long
-ref table KeyMeasures
-
+ref table Param_ReallocationPct
+ref table Param_DimReturns
+ref table Param_OrderValue
