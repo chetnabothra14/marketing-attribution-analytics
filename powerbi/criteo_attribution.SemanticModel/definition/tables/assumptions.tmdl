@@ -33,7 +33,7 @@ table assumptions
 		mode: import
 		source =
 			let
-			    Source = Csv.Document(File.Contents("C:\\Users\\chetn\\.gemini\\antigravity\\scratch\\marketing-attribution-analytics\\powerbi\\data\\assumptions.csv"),[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+			    Source = Csv.Document(File.Contents("C:\Users\chetn\.gemini\antigravity\scratch\marketing-attribution-analytics\powerbi\data\assumptions.csv"),[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
 			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 			    Typed = Table.TransformColumnTypes(Promoted, {{"eligible_conversions_7d", Int64.Type}, {"total_spend_7d", type number}, {"assumed_order_value_7d", type number}, {"eligible_conversions_14d", Int64.Type}, {"total_spend_14d", type number}, {"assumed_order_value_14d", type number}, {"target_blended_roas", type number}})
 			in

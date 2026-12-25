@@ -4,6 +4,8 @@ table Param_OrderValue
 	column OrderValue
 		dataType: double
 		formatString: 0.0000
+		summarizeBy: none
+		sourceColumn: [Value]
 
 	partition Param_OrderValue = calculated
 		mode: import

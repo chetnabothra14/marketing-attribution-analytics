@@ -7,6 +7,8 @@ table Param_ReallocationPct
 	column ReallocationPct
 		dataType: double
 		formatString: 0%
+		summarizeBy: none
+		sourceColumn: [Value]
 
 	partition Param_ReallocationPct = calculated
 		mode: import

@@ -22,16 +22,16 @@
                       "Entity": "campaign_attribution"
                     }
                   },
-                  "Property": "CTR"
+                  "Property": "Blended CTR"
                 }
               },
-              "queryRef": "campaign_attribution.CTR"
+              "queryRef": "campaign_attribution.Blended CTR"
             }
           ]
         }
       }
     },
-    "vcObjects": {
+    "visualContainerObjects": {
       "title": [
         {
           "properties": {
